@@ -11,6 +11,7 @@ import { InvitationTemplate04Component } from './components/invitation-template0
 import { InvitationTemplate05Component } from './components/invitation-template05/invitation-template05.component';
 import { ToLegacyPipe } from './pipes/to-legacy.pipe';
 import { InvitationTemplate06Component } from './components/invitation-template06/invitation-template06.component';
+import { InvitationTemplate07Component } from './components/invitation-template07/invitation-template07.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { InvitationTemplate06Component } from './components/invitation-template0
     InvitationTemplate04Component,
     InvitationTemplate05Component,
     ToLegacyPipe,
-    InvitationTemplate06Component
+    InvitationTemplate06Component,
+    InvitationTemplate07Component
   ],
   imports: [
     BrowserModule,
