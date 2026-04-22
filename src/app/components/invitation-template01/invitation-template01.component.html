@@ -1,0 +1,53 @@
+<div class="scene">
+    <div class="background-cards">
+        <div class="bg-card rsvp">
+            <p>PLEASE <span>Join Us</span></p>
+            <div class="cutout-butterfly"></div>
+        </div>
+        <div class="bg-card info-sheet">
+            <p>A BLOCK OF ROOMS HAVE BEEN RESERVED...</p>
+        </div>
+        <div class="bg-card rsvp-back">
+            <div class="line">____ WILL NOT ATTEND</div>
+        </div>
+    </div>
+
+    <div class="main-card-container" [class.is-open]="isOpen" (click)="openCard()">
+
+        <div class="butterfly-emitter">
+            <div *ngFor="let b of butterflies" class="butterfly" [ngStyle]="b.style">🦋</div>
+        </div>
+
+        <div class="butterfly-lock">🦋</div>
+
+        <div class="invitation-card">
+            <div class="inner-border">
+                <p class="header-text">MR. AND MRS. CHARLES DAY<br>REQUEST THE HONOUR OF YOUR PRESENCE<br>AT THE
+                    MARRIAGE OF</p>
+
+                <h1 class="script-names">Jessica Day &<br>Nicholas Miller</h1>
+
+                <p class="sub-header">SON OF MR. AND MRS. MARCUS MILLER</p>
+
+                <div class="event-details">
+                    <p>SATURDAY, THE SECOND OF NOVEMBER</p>
+                    <p>TWO THOUSAND AND THIRTEEN</p>
+                    <p>AT TWO O'CLOCK IN THE AFTERNOON</p>
+                </div>
+
+                <div class="location-details">
+                    <p>ST. FRANCIS CATHOLIC CHURCH</p>
+                    <p>819 CATHEDRAL ROAD</p>
+                    <p>PHILADELPHIA, PA 19128</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flap top"></div>
+        <div class="flap bottom"></div>
+        <div class="flap left"></div>
+        <div class="flap right"></div>
+
+        <div class="click-hint" *ngIf="!isOpen">Open Invitation</div>
+    </div>
+</div>

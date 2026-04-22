@@ -1,0 +1,50 @@
+<div class="puzzle-scene">
+  <div class="puzzle-container" [class.is-solved]="isSolved" (click)="isSolved = !isSolved">
+    
+    <svg class="piece p1" viewBox="0 0 280 280">
+      <path class="wood-shape" d="M10,10 H250 
+               C265,100 280,110 280,125 C280,140 265,150 250,240 
+               V250 H150 C140,265 130,280 115,280 C100,280 90,265 80,250 
+               H10 V10 Z" />
+      <foreignObject x="20" y="30" width="210" height="200">
+        <div class="content">
+          <h2 class="script">Alex & Kate</h2>
+          <p class="engrave">MAY 2016</p>
+          <div class="cal">
+            <div>S M T W T F S</div>
+            <div>1 2 3 4 5 6 <span class="ring">7</span></div>
+            <div>8 9 10 11 12 13 14</div>
+          </div>
+        </div>
+      </foreignObject>
+    </svg>
+
+    <svg class="piece p2" viewBox="0 0 360 510">
+      <path class="wood-shape" d="M10,10 H350 V500 H10 
+               V240 C25,150 40,140 40,125 C40,110 25,100 10,10 Z" />
+      <foreignObject x="50" y="40" width="280" height="420">
+        <div class="content main-details">
+          <p class="italic">Together with their parents</p>
+          <h3 class="script md">Kate Hanwell &<br>Alex Miller</h3>
+          <p class="invite">joyfully invite you to their wedding</p>
+          <p class="bold">SATURDAY, MAY 7, 2016</p>
+          <p class="venue">The Chapel</p>
+          <p class="loc">Baden Powell Scout Centre</p>
+        </div>
+      </foreignObject>
+    </svg>
+
+    <svg class="piece p3" viewBox="0 0 260 260">
+      <path class="wood-shape" d="M10,10 H80 C90,25 100,40 115,40 C130,40 140,25 150,10 H250 V250 H10 V10 Z" />
+      <foreignObject x="20" y="50" width="220" height="180">
+        <div class="content rsvp">
+          <h2 class="script lg">RSVP</h2>
+          <p class="engrave">APRIL 7TH, 2015</p>
+          <div class="divider">~ ❦ ~</div>
+          <p class="link">AlexAndKate.net</p>
+        </div>
+      </foreignObject>
+    </svg>
+
+  </div>
+</div>

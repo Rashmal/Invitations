@@ -1,0 +1,330 @@
+$petal-blue: #b3d9e2;
+$card-white: #ffffff;
+$text-color: #5d7c85;
+
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap");
+
+$petal-blue: #b4dbe6;
+$text-blue: #6d93a5;
+
+.scene {
+    height: 100vh;
+    width: 100%;
+    background: #fdfdfd; // Light paper-like background
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    overflow: hidden;
+    background-image: url(../../../assets/images/background/blue-cloth-texture-background.jpg);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+// Background "Messy" Card Look
+.background-cards {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    z-index: 1;
+
+    .bg-card {
+        position: absolute;
+        background: white;
+        box-shadow: 2px 5px 15px rgba(0, 0, 0, 0.05);
+        padding: 20px;
+        border: 1px solid #eee;
+        color: #999;
+        font-size: 10px;
+        pointer-events: none;
+
+        &.rsvp {
+            width: 180px;
+            height: 120px;
+            top: -40px;
+            right: -120px;
+            transform: rotate(15deg);
+        }
+        &.info-sheet {
+            width: 200px;
+            height: 250px;
+            top: -100px;
+            left: 80px;
+            transform: rotate(-5deg);
+        }
+        &.rsvp-back {
+            width: 160px;
+            height: 100px;
+            bottom: -50px;
+            right: -60px;
+            transform: rotate(-10deg);
+        }
+    }
+}
+
+// Main Petal Card
+.main-card-container {
+    position: relative;
+    width: 320px;
+    height: 520px;
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.5s;
+
+    &.is-open {
+        transform: scale(1.05);
+    }
+}
+
+.inner-content {
+    position: absolute;
+    inset: 0;
+    background: $card-white;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+    h3 {
+        font-family: "Georgia", serif;
+        color: $petal-blue;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+    p {
+        font-size: 0.75rem;
+        color: #777;
+        margin: 5px 0;
+        letter-spacing: 1px;
+    }
+    hr {
+        border: 0;
+        border-top: 1px solid #eee;
+        margin: 15px 0;
+    }
+}
+
+// Petal Flap Logic
+.flap {
+    position: absolute;
+    background: $petal-blue;
+    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    border: solid thin #01202e;
+
+    &.top,
+    &.bottom {
+        width: 100%;
+        height: 50%;
+        border-radius: 0 0 160px 160px;
+    }
+    &.left,
+    &.right {
+        width: 50%;
+        height: 100%;
+        border-radius: 0 160px 160px 0;
+    }
+
+    &.top {
+        top: 0;
+        transform-origin: top;
+    }
+    &.bottom {
+        bottom: 0;
+        transform-origin: bottom;
+        border-radius: 160px 160px 0 0;
+    }
+    &.left {
+        left: 0;
+        transform-origin: left;
+    }
+    &.right {
+        right: 0;
+        transform-origin: right;
+        border-radius: 160px 0 0 160px;
+    }
+}
+
+.is-open {
+    .flap.top {
+        transform: rotateX(170deg);
+    }
+    .flap.bottom {
+        transform: rotateX(-170deg);
+    }
+    .flap.left {
+        transform: rotateY(170deg);
+    }
+    .flap.right {
+        transform: rotateY(-170deg);
+    }
+}
+
+// Butterfly Animation
+.butterfly-emitter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 20;
+}
+
+.butterfly {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0;
+    pointer-events: none;
+
+    .is-open & {
+        animation: flyAway 2.5s forwards ease-out;
+        animation-delay: var(--delay);
+    }
+}
+
+@keyframes flyAway {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2) rotate(var(--rot));
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0.5) rotate(calc(var(--rot) + 90deg));
+        opacity: 0;
+    }
+}
+
+.click-hint {
+    position: absolute;
+    bottom: -40px;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: $petal-blue;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.invitation-card {
+    position: absolute;
+    inset: 0;
+    background: white;
+    padding: 30px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 1;
+
+    .inner-border {
+        border: 1px solid #f0f0f0;
+        padding: 20px;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    font-family: "Playfair Display", serif;
+    color: #444;
+
+    .header-text {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .script-names {
+        font-family: "Great Vibes", cursive;
+        color: $text-blue;
+        font-size: 2.8rem;
+        font-weight: 400;
+        margin: 5px 0;
+        line-height: 1.2;
+    }
+
+    .sub-header {
+        font-size: 0.6rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+    .event-details {
+        font-size: 0.7rem;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+        padding: 15px 0;
+        margin-bottom: 15px;
+    }
+    .location-details {
+        font-size: 0.7rem;
+        color: #777;
+    }
+}
+
+// Main Petal Card Container
+.main-card-container {
+    position: relative;
+    width: 320px;
+    height: 520px; // Corrected height to match previous version
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.5s;
+
+    &.is-open {
+        transform: scale(1.05);
+    }
+}
+
+// *** NEW STYLING SECTION FOR BUTTERFLY LOCK ***
+.butterfly-lock {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 15; // Higher than flaps (z-index: 11) and content (z-index: 1)
+    font-size: 4rem; // Large, prominent size
+    opacity: 1;
+    pointer-events: none; // Crucial: clicks go through to the parent container
+    transition:
+        transform 0.8s ease,
+        opacity 0.6s ease;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15)); // Slight 3D effect
+
+    // Visual design adjustments (matching petal blue for theme)
+    color: lighten($petal-blue, 5%);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+
+    // Fade out and spin away when the card opens
+    .is-open & {
+        transform: translate(-50%, -100%) scale(0) rotate(180deg);
+        opacity: 0;
+    }
+}
+// *** END NEW STYLING SECTION ***
+
+// Petal Flap Logic
+.flap {
+    position: absolute;
+    background: $petal-blue;
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 11; // Setting specific z-index relative to content and lock
+    // ... rest of flap styling ...
+}

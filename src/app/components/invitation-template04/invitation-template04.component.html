@@ -1,0 +1,41 @@
+<div class="scene">
+    <div class="gatefold-card" [class.is-open]="isOpen" (click)="toggleCard()">
+
+        <div class="flap flap-left">
+            <div class="flap-content">
+                <div class="mandala-half left"></div>
+            </div>
+        </div>
+
+        <div class="flap flap-right">
+            <div class="flap-content">
+                <div class="mandala-half right"></div>
+            </div>
+        </div>
+
+        <div class="invitation-card">
+            <div class="inner-border">
+                <p class="header-text">MR. AND MRS. CHARLES DAY<br>REQUEST THE HONOUR OF YOUR PRESENCE<br>AT THE
+                    MARRIAGE OF</p>
+
+                <h1 class="script-names">Jessica Day &<br>Nicholas Miller</h1>
+
+                <p class="sub-header">SON OF MR. AND MRS. MARCUS MILLER</p>
+
+                <div class="event-details">
+                    <p>SATURDAY, THE SECOND OF NOVEMBER</p>
+                    <p>TWO THOUSAND AND THIRTEEN</p>
+                    <p>AT TWO O'CLOCK IN THE AFTERNOON</p>
+                </div>
+
+                <div class="location-details">
+                    <p>ST. FRANCIS CATHOLIC CHURCH</p>
+                    <p>819 CATHEDRAL ROAD</p>
+                    <p>PHILADELPHIA, PA 19128</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hint" *ngIf="!isOpen">Click to Open</div>
+    </div>
+</div>

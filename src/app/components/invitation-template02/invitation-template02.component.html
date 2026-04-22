@@ -1,0 +1,39 @@
+<div class="scene">
+  <div class="gatefold-card" [class.is-open]="isOpen" (click)="toggleCard()">
+    
+    <div class="flap flap-left">
+      <div class="flap-content">
+        <div class="mandala-half left"></div>
+      </div>
+    </div>
+
+    <div class="flap flap-right">
+      <div class="flap-content">
+        <div class="mandala-half right"></div>
+      </div>
+    </div>
+
+    <div class="invitation-body">
+      <div class="inner-border">
+        <div class="decorative-top"></div>
+        <p class="intro">TOGETHER WITH THEIR FAMILIES</p>
+        <h1 class="names">Marry & Arthur</h1>
+        <p class="invite-text">INVITE YOU TO CELEBRATE THEIR MARRIAGE</p>
+        
+        <div class="date-row">
+          <div class="day-label">MONDAY</div>
+          <div class="calendar-box">
+            <span class="month">NOV</span>
+            <span class="date">24</span>
+            <span class="year">2023</span>
+          </div>
+          <div class="time-label">AT 3 PM</div>
+        </div>
+
+        <p class="address">YOUR WHOLE ADDRESS HERE</p>
+      </div>
+    </div>
+
+    <div class="hint" *ngIf="!isOpen">Click to Open</div>
+  </div>
+</div>
