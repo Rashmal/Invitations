@@ -458,11 +458,12 @@ $text-dark: #2c2c2c;
   padding: 0;
   background-image: url("../../../assets/images/background/wgb.jpg");
   background-size: 100% 100%;
+  background-repeat: repeat-y;
 
   .scroll-content-inner {
     padding-left: 30px;
     padding-right: 30px;
-    padding-top: 144px;
+    padding-top: 97px;
   }
 
   .names-container {
@@ -499,4 +500,8 @@ $text-dark: #2c2c2c;
       height: 80px;
     }
   }
+}
+
+.inner_content_html {
+  height: 650px;
 }
